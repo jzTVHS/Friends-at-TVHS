@@ -9,11 +9,94 @@
   </head>
   <body style="background-color: black; color: white;">
     <script src="index.js"></script>
+        <section class="nn-01" aria-labelledby="nn-01-heading">
+  <div class="nn-01__stage">
+    <div class="nn-01__theme">
+      <input class="nn-01__tin" type="checkbox" id="nn-01-theme">
+      <label class="nn-01__tlab" for="nn-01-theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="8" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg>
+        Flip light / dark
+      </label>
+    </div>
+    <header class="nn-01__head">
+      <p class="nn-01__kicker">core &middot; halo &middot; bloom</p>
+      <h2 class="nn-01__heading" id="nn-01-heading">A glow is three shadows, not one</h2>
+      <p class="nn-01__sub">Same element, same hue, same ground. The only difference is how the blur is distributed.</p>
+    </header>
+
+    <div class="nn-01__compare">
+      <figure class="nn-01__cell">
+        <figcaption class="nn-01__caption">
+          <span class="nn-01__tag nn-01__tag--bad">One layer</span>
+          Single 48px blur &mdash; reads as a smudge
+        </figcaption>
+        <div class="nn-01__well">
+          <div class="nn-01__chip nn-01__chip--single">orbit-api</div>
+        </div>
+        <p class="nn-01__mono">box-shadow: 0 0 48px rgba(34,211,238,.55)</p>
+      </figure>
+
+      <figure class="nn-01__cell">
+        <figcaption class="nn-01__caption">
+          <span class="nn-01__tag nn-01__tag--good">Three layers</span>
+          Tight core, mid halo, wide dim bloom &mdash; reads as light
+        </figcaption>
+        <div class="nn-01__well">
+          <div class="nn-01__chip nn-01__chip--stack">orbit-api</div>
+        </div>
+        <p class="nn-01__mono">box-shadow: core, halo, bloom</p>
+      </figure>
+    </div>
+
+    <ol class="nn-01__layers">
+      <li class="nn-01__layer">
+        <span class="nn-01__swatch nn-01__swatch--core" aria-hidden="true"></span>
+        <div class="nn-01__ltext">
+          <h3 class="nn-01__ltitle">1 &mdash; Core</h3>
+          <p class="nn-01__lnote">Defines where the light appears to come from. Steep, almost opaque.</p>
+        </div>
+        <dl class="nn-01__vals">
+          <div><dt>offset</dt><dd>0 0</dd></div>
+          <div><dt>blur</dt><dd>6px</dd></div>
+          <div><dt>spread</dt><dd>0</dd></div>
+          <div><dt>alpha</dt><dd>.95</dd></div>
+        </dl>
+      </li>
+      <li class="nn-01__layer">
+        <span class="nn-01__swatch nn-01__swatch--halo" aria-hidden="true"></span>
+        <div class="nn-01__ltext">
+          <h3 class="nn-01__ltitle">2 &mdash; Halo</h3>
+          <p class="nn-01__lnote">Carries the falloff. Roughly half the core alpha, three times the blur.</p>
+        </div>
+        <dl class="nn-01__vals">
+          <div><dt>offset</dt><dd>0 0</dd></div>
+          <div><dt>blur</dt><dd>20px</dd></div>
+          <div><dt>spread</dt><dd>0</dd></div>
+          <div><dt>alpha</dt><dd>.5</dd></div>
+        </dl>
+      </li>
+      <li class="nn-01__layer">
+        <span class="nn-01__swatch nn-01__swatch--bloom" aria-hidden="true"></span>
+        <div class="nn-01__ltext">
+          <h3 class="nn-01__ltitle">3 &mdash; Bloom</h3>
+          <p class="nn-01__lnote">Ambient wash. Keep it under .3 alpha or it flattens the other two.</p>
+        </div>
+        <dl class="nn-01__vals">
+          <div><dt>offset</dt><dd>0 0</dd></div>
+          <div><dt>blur</dt><dd>52px</dd></div>
+          <div><dt>spread</dt><dd>4px</dd></div>
+          <div><dt>alpha</dt><dd>.28</dd></div>
+        </dl>
+      </li>
+    </ol>
+
+    <p class="nn-01__rule">Glow is additive brightness, so it only reads as light against a dark ground. On white there is nothing to add to and the same stack renders as a blurry coloured shadow.</p>
+  </div>
+</section>
 
 
 
-
-   
+  
   </body>
 </html>
 
